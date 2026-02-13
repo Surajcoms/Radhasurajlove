@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Kintu ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  background: linear-gradient(135deg,#ffdde1,#ee9ca7);
+  position: relative;
+}
+
+/* Pages */
+.page {
+  display: none;
+  min-height: 100vh;
+  width: 100%;
+  position: relative;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.7s ease;
+}
+
+.page.active {
+  display: flex;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+h1 {
+  font-size: clamp(22px,5vw,40px);
+  margin-bottom: 20px;
+}
+
+button {
+  padding: 12px 25px;
+  font-size: 18px;
+  margin: 10px;
+  cursor: pointer;
+  border: none;
+  border-radius: 30px;
+  transition: 0.3s ease;
+}
+
+button:hover { transform: scale(1.08); }
+
+.yesBtn { background: #ff4d6d; color: white; }
+.noBtn { background: #555; color: white; position: relative; }
+.celebrateBtn { background: #d63384; color: white; }
+
+.bgAnimation {
+  background: linear-gradient(45deg, #ff4d6d, #c77dff);
+  background-size: 400% 400%;
+  animation: gradientMove 8s ease infinite;
+  color: white;
+  padding: 30px;
+}
+
+@keyframes gradientMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+#countdown {
+  font-size: 160px;
+  font-weight: 900;
+  margin-top: 20px;
+  color: #ffffff;
+  text-shadow: 0 0 25px #ff4d6d, 0 0 40px #ff4d6d;
+}
+
+/* Slideshow */
+.slideshow {
+  position: relative;
+  width: 100%;
+  max-width: 500px;
+  height: 320px;
+  margin: 30px auto;
+  overflow: hidden;
+  border-radius: 20px;
+}
+
+.slide {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 1.5s ease-in-out, transform 6s ease-in-out;
+}
+
+.slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 20px;
+}
+
+.slide.activeSlide {
+  opacity: 1;
+  transform: scale(1.05);
+}
+
+.loveTextBox {
+  margin-top:30px;
+  background:rgba(255,255,255,0.12);
+  backdrop-filter:blur(15px);
+  padding:30px;
+  border-radius:25px;
+  line-height:1.9;
+  font-size:18px;
+  text-align:left;
+}
+
+/* MUTE BUTTON */
+#muteBtn {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 9999;
+  width: 50px;
+  height: 50px;
+  background: #ff4d6d;
+  border-radius: 50%;
+  color: white;
+  font-size: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+/* GLOW EFFECT */
+.glow {
+  color: #fff;
+  text-shadow: 0 0 5px #fff;
+  animation: magicGlow 2s ease-in-out infinite alternate;
+}
+
+@keyframes magicGlow {
+  0% {
+    text-shadow:
+      0 0 5px #ff9a9e,
+      0 0 10px #fcb69f,
+      0 0 15px #ff4d6d,
+      0 0 20px #c77dff,
+      0 0 30px #ff4d6d;
+  }
+  25% {
+    text-shadow:
+      0 0 8px #fcb69f,
+      0 0 12px #ff9a9e,
+      0 0 18px #c77dff,
+      0 0 25px #ff4d6d,
+      0 0 35px #fcb69f;
+  }
+  50% {
+    text-shadow:
+      0 0 10px #c77dff,
+      0 0 15px #ff4d6d,
+      0 0 20px #ff9a9e,
+      0 0 30px #fcb69f,
+      0 0 40px #ff4d6d;
+  }
+  75% {
+    text-shadow:
+      0 0 12px #ff4d6d,
+      0 0 18px #c77dff,
+      0 0 25px #fcb69f,
+      0 0 35px #ff9a9e,
+      0 0 45px #ff4d6d;
+  }
+  100% {
+    text-shadow:
+      0 0 5px #ff9a9e,
+      0 0 10px #fcb69f,
+      0 0 15px #ff4d6d,
+      0 0 20px #c77dff,
+      0 0 30px #ff4d6d;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- MUSIC -->
+<audio id="bgMusic" loop>
+  <source src="1kintusuraj.mp3" type="audio/mpeg">
+</audio>
+
+<!-- MUTE BUTTON -->
+<div id="muteBtn">🔇</div>
+
+<!-- PAGE 1 -->
+<div class="page active" id="page1">
+  <h1>Message from your Sujjuu ❤️</h1>
+  <p>This is a message from your sujjuu who loves u more than anyone else in the world.</p>
+<p style="font-size:16px; color:#fff; margin-top:10px;">
+    Click on the 🔇 speaker icon at the bottom right to get a surprise! 🎵
+  </p>
+  <button class="yesBtn" onclick="nextPage(2)">Next</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page bgAnimation" id="page2">
+  <h1>Will you be my <span class="glow">Valentine</span> forever?? 💖</h1>
+  <button class="yesBtn" onclick="nextPage(3)">Yes ❤️</button>
+  <button class="noBtn">No 💔</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page bgAnimation" id="page3">
+  <h1>Yaayyyy, My <span class="glow">Kintu</span> said yesssss 🥰</h1>
+  <button class="celebrateBtn" onclick="nextPage(4)">Celebrate Now 🎉</button>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page bgAnimation" id="page4">
+  <h1>I love you <span class="glow">Mrs. Radha Suraj Mudliar</span> ❤️</h1>
+  <button class="celebrateBtn" onclick="startCountdown()">Next 💍</button>
+</div>
+
+<!-- PAGE 5 -->
+<div class="page bgAnimation" id="page5">
+  <h1>My Cute little Rabbit. 💓</h1>
+  <div id="countdown">5</div>
+</div>
+
+<!-- PAGE 6 -->
+<div class="page bgAnimation" id="page6">
+  <h1>Will you marry me baby? 💍</h1>
+  <button class="yesBtn" onclick="acceptProposal()">Yes ❤️</button>
+  <button class="noBtn" id="noBtnFinal">U Can't say No 😜</button>
+</div>
+
+<!-- PAGE 7 -->
+<div class="page bgAnimation" id="page7">
+  <div style="max-width:800px; margin:auto; text-align:center; position:relative;">
+    <h2 class="glow">Kintu My Love… 🤍🌻</h2>
+
+    <div class="slideshow">
+      <div class="slide activeSlide"><img src="img1.jpg"></div>
+      <div class="slide"><img src="img2.jpg"></div>
+      <div class="slide"><img src="img3.jpg"></div>
+      <div class="slide"><img src="img4.jpg"></div>
+      <div class="slide"><img src="Our-Photo.JPG"></div>
+    </div>
+
+    <div class="loveTextBox fadeText">
+💍
+
+Happy Valentine’s Day my Guchipuuu 🤍🌻<br>
+
+I don’t even know where to start… because what I feel for u is not small… not temporary… not just attraction…
+It’s something peaceful… something safe… something that feels like home 🫠❤️<br>
+
+It’s been 7–8 months since we first met… and from that day till today… I’m not just in love… I’m falling deeper and deeper for u every single day. And that feeling hasn’t reduced even 1%… it has only grown ❤️<br>
+
+I love u in a way that makes my heart calm...<br>
+In a way that makes me want to protect ur smile…<br>
+In a way that makes me want to choose u every single day… again and again… without doubt.<br>
+
+With u, love doesn’t feel dramatic… it feels steady.
+It feels like holding hands while walking quietly.<br>
+It feels like late night talks… random laughs… soft hugs… and knowing “this is my person.” 🫶<br>
+
+U are not just someone I love…<br>
+U are my peace.<br>
+My comfort.<br>
+My safe place.<br>
+My cute little rabbit 🐰<br>
+My gondasss.<br>
+My kaju katli 😘<br>
+And most importantly U are our GAURAI❤️ for me and for my family.<br>
+You are My laxmi who will bring peace and happiness in my life❤️.<br>
+
+The way u care… the way u say “have food on time”… the way u remind me to carry hanky… the way u love so purely… it melts me every time 🥺🤍<br>
+
+I’m so grateful… truly grateful… that life brought u to me.<br>
+We met by chance…
+We became close by chance…
+But we are staying together by choice…
+And I promise… I will keep choosing u. Always.<br>
+
+I don’t want a perfect fairytale.<br>
+I just want real love… peaceful love… growing love… with u 🌻<br>
+
+I’ll be urs… forever and ever and ever…<br>
+Not just in words… but in actions… in loyalty… in respect… in protection… in growth.<br>
+
+If love has a safe place… it’s us.
+If happiness has a glow… it’s ur face when u smile randomly and pretend u’re not blushing 👀🙈<br>
+
+Thank you for being mine.<br>
+Thank you for loving me.<br>
+Thank you for choosing me.<br>
+
+I’m proudly… deeply… peacefully yours 🤍<br>
+I LOVE YOU NOW AND FOREVER AND EVER AND EVER❤️<br>
+
+Ur sujju… only urs chakuli… always… no matter what ❤️🌻<br>
+
+    </div>
+  </div>
+</div>
+
+<script>
+// MUSIC AUTOPLAY ON FIRST CLICK
+const bgMusic = document.getElementById("bgMusic");
+document.body.addEventListener("click", ()=>{ bgMusic.play(); }, {once:true});
+
+// MUTE BUTTON LOGIC
+const muteBtn = document.getElementById("muteBtn");
+let isMuted = true;
+bgMusic.muted = true;
+
+muteBtn.addEventListener("click", ()=>{
+    isMuted = !isMuted;
+    bgMusic.muted = isMuted;
+    muteBtn.textContent = isMuted ? "🔇" : "🔊";
+});
+
+// PAGE SWITCH
+function nextPage(n){
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  document.getElementById("page"+n).classList.add("active");
+}
+
+// NO BUTTON MOVE
+function moveButton(btn){
+  btn.style.position="absolute";
+  btn.style.left=Math.random()*80+"%";
+  btn.style.top=Math.random()*80+"%";
+}
+
+// FIRST PAGE NO BUTTON
+let firstNoBtn = document.querySelector("#page2 .noBtn");
+firstNoBtn.addEventListener("mouseover", function(){ moveButton(firstNoBtn); });
+
+// FINAL PAGE NO BUTTON
+let finalNoBtn = document.getElementById("noBtnFinal");
+if(finalNoBtn){ finalNoBtn.addEventListener("mouseover", function(){ moveButton(finalNoBtn); }); }
+
+// COUNTDOWN
+function startCountdown(){
+  nextPage(5);
+  let count=5;
+  let el=document.getElementById("countdown");
+  el.innerText=count;
+  let interval=setInterval(()=>{
+    count--;
+    el.innerText=count;
+    if(count<=0){
+      clearInterval(interval);
+      nextPage(6);
+    }
+  },1000);
+}
+
+// ACCEPT PROPOSAL
+function acceptProposal(){
+  nextPage(7);
+  setTimeout(()=>{
+    document.querySelector(".fadeText").classList.add("visible");
+  },800);
+}
+
+// SLIDESHOW
+let slides = document.querySelectorAll(".slide");
+let currentSlide = 0;
+function showNextSlide(){
+  slides[currentSlide].classList.remove("activeSlide");
+  currentSlide = (currentSlide + 1) % slides.length;
+  slides[currentSlide].classList.add("activeSlide");
+}
+setInterval(showNextSlide, 3500);
+</script>
+
+</body>
+</html>
